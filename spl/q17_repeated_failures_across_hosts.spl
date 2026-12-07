@@ -1,0 +1,6 @@
+index=sec_lab sourcetype=cyber:siem "Failed password"
+| rex "Failed password for (?<user>\S+) from (?<src_ip>\S+)"
+| bucket _time span=10m
+| stats dc(src_ip) as distinct_sources, count as failures by _time, user
+| where distinct_sources >= 3
+| sort - failures

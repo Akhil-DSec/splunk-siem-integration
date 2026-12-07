@@ -1,0 +1,3 @@
+index=sec_lab (src_ip=203.0.113.* OR src_ip=198.51.100.* OR dest_ip=203.0.113.* OR dest_ip=198.51.100.*)
+| stats count as events, values(sourcetype) as sources, values(severity) as severities by src_ip
+| sort - events

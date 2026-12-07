@@ -1,0 +1,3 @@
+index=sec_lab sourcetype=cyber:cloud (check_id="S3_PUBLIC" OR check_id="DB_PUBLIC" OR check_id="S3_UNENCRYPTED" OR check_id="DB_UNENCRYPTED")
+| stats count as findings by check_id, severity, resource_name
+| sort - findings

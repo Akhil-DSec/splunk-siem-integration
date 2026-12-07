@@ -1,0 +1,3 @@
+index=sec_lab sourcetype=cyber:vuln status="Open"
+| sort - cvss
+| table finding_id, cve_id, title, asset, cvss, severity, discovered, due_date

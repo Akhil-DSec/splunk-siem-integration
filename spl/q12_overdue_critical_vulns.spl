@@ -1,0 +1,5 @@
+index=sec_lab sourcetype=cyber:vuln severity="Critical" (status="Open" OR status="In Progress")
+| eval overdue=if(due_date < "2026-12-07", "yes", "no")
+| where overdue="yes"
+| sort due_date
+| table finding_id, cve_id, title, asset, cvss, discovered, due_date

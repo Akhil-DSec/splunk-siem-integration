@@ -1,0 +1,6 @@
+index=sec_lab (sourcetype=cyber:auth OR sourcetype=cyber:siem) "Accepted password"
+| rex "Accepted password for (?<user>\S+) from (?<src_ip>\S+)"
+| eval hour=strftime(_time, "%H")
+| eval odd_hour=if(hour<5, "yes", "no")
+| stats count as logins by user, src_ip, odd_hour
+| sort - logins

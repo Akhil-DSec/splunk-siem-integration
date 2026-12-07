@@ -1,0 +1,3 @@
+index=sec_lab sourcetype=cyber:cloud
+| stats count as findings by severity, check_id
+| sort - findings

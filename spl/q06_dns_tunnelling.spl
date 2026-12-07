@@ -1,0 +1,5 @@
+index=sec_lab sourcetype=cyber:network dns_query="*.tunnel.example.com"
+| eval query_len=len(dns_query)
+| stats count as queries, avg(query_len) as avg_len, max(query_len) as max_len by src_ip
+| where queries >= 3
+| sort - queries

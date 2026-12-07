@@ -1,0 +1,105 @@
+<dashboard version="1.1" theme="dark">
+  <label>Cyber Lab — Security Overview</label>
+  <description>Security overview across all five portfolio projects. Synthetic lab data only — Splunk was NOT run here, so no screenshot of this dashboard exists yet. See WHAT_REMAINS_TO_TEST.md for how to verify it in a real Splunk trial.</description>
+  <row>
+    <panel>
+      <single>
+        <title>Total events (all projects)</title>
+        <search>
+          <query>index=sec_lab | stats count as events</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Critical alerts</title>
+        <search>
+          <query>index=sec_lab severity=Critical | stats count</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Failed logins</title>
+        <search>
+          <query>index=sec_lab (sourcetype=cyber:auth OR sourcetype=cyber:siem) "Failed password" | stats count</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>Failed logins by hour</title>
+        <search>
+          <query>index=sec_lab sourcetype=cyber:auth "Failed password" | timechart span=1h count as failed_logins</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">column</option>
+      </chart>
+    </panel>
+    <panel>
+      <chart>
+        <title>Cloud misconfigurations by severity</title>
+        <search>
+          <query>index=sec_lab sourcetype=cyber:cloud | stats count as findings by severity</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Top suspicious source IPs</title>
+        <search>
+          <query>index=sec_lab (src_ip=203.0.113.* OR src_ip=198.51.100.* OR dest_ip=203.0.113.* OR dest_ip=198.51.100.*) | stats count as events, values(sourcetype) as sources by src_ip | sort - events</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <table>
+        <title>Open Critical / High vulnerabilities</title>
+        <search>
+          <query>index=sec_lab sourcetype=cyber:vuln status="Open" | sort - cvss | table finding_id, cve_id, title, asset, cvss, severity, due_date</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Top talkers by bytes (network)</title>
+        <search>
+          <query>index=sec_lab sourcetype=cyber:network | stats sum(bytes) as total_bytes, count as flows by src_ip | sort - total_bytes | head 10</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <chart>
+        <title>Network alerts by rule</title>
+        <search>
+          <query>index=sec_lab sourcetype=cyber:network | stats count as alerts by rule | sort - alerts</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+  </row>
+</dashboard>

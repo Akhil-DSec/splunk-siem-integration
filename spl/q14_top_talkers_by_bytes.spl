@@ -1,0 +1,4 @@
+index=sec_lab sourcetype=cyber:network
+| stats sum(bytes) as total_bytes, count as flows, dc(dst_ip) as distinct_dst by src_ip
+| sort - total_bytes
+| head 10

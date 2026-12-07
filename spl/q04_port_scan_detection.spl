@@ -1,0 +1,5 @@
+index=sec_lab sourcetype=cyber:network flags="SYN"
+| stats dc(dst_port) as distinct_ports, count as flows by src_ip
+| where distinct_ports >= 8
+| eval severity=if(distinct_ports>=30, "High", "Medium")
+| sort - distinct_ports

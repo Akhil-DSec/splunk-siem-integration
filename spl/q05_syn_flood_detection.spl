@@ -1,0 +1,6 @@
+index=sec_lab sourcetype=cyber:network flags="SYN"
+| bucket _time span=1m
+| stats count as syn_only_flows by _time, src_ip
+| where syn_only_flows >= 10
+| eval severity=if(syn_only_flows>=50, "Critical", if(syn_only_flows>=25, "High", "Medium"))
+| sort - syn_only_flows

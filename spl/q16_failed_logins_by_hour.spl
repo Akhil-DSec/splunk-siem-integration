@@ -1,0 +1,2 @@
+index=sec_lab sourcetype=cyber:auth "Failed password"
+| timechart span=1h count as failed_logins

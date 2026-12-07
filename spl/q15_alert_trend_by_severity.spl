@@ -1,0 +1,2 @@
+index=sec_lab severity=*
+| timechart span=1h count by severity

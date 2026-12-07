@@ -1,0 +1,6 @@
+index=sec_lab sourcetype=cyber:network
+| stats sum(bytes) as total_bytes, count as flows by src_ip
+| eval total_mb=round(total_bytes/1024/1024, 2)
+| where total_bytes >= 20000000
+| eval severity=if(total_bytes>=100000000, "Critical", "High")
+| sort - total_bytes

@@ -1,0 +1,4 @@
+index=sec_lab sourcetype=cyber:auth "Failed password"
+| rex "Failed password for (?<user>\S+) from (?<src_ip>\S+)"
+| stats count as failed_logins by user, src_ip
+| sort - failed_logins
